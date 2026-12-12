@@ -1,0 +1,65 @@
+﻿@page "/new-book"
+@using Common.Models
+@inject HttpClient Pobieracz
+
+
+<h2>Dodawanie książki</h2>
+
+<p>Wprowadź dane książki:</p>
+<br/>
+<EditForm Model="command" OnValidSubmit="AddBook">
+    <div class="form-group mb-2">
+        <label for="title">Tytuł</label>
+        <input type="text" class="form-control" id="title" @bind-value="command.Title">
+    </div>
+    <div class="form-group mb-2">
+        <label for="author">Autor</label>
+        <input type="text" class="form-control" id="author" @bind-value="command.Author">
+    </div>
+     <div class="form-group mb-2">
+        <label for="rok">Rok wydania</label>
+        <input type="text" class="form-control" id="rok" @bind-value="command.ReleaaseYear">
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">
+        Dodaj książkę
+    </button>
+</EditForm>
+<br/>
+@if (successMessage is not null)
+{
+    <div class="alert alert-success" role="alert">
+        @successMessage
+    </div>
+}
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">
+        @errorMessage
+    </div>
+}
+
+
+@code {
+
+    CreateBookCommand command = new CreateBookCommand();
+    string? errorMessage;
+    string? successMessage;
+
+    private async Task AddBook()
+    {
+        errorMessage = null;
+        successMessage = null;
+        var response = await Pobieracz.PostAsJsonAsync("/api/books", command);
+        if (response.IsSuccessStatusCode)
+        {
+            successMessage = await response.Content.ReadAsStringAsync();
+        }
+        else
+        {
+            errorMessage = await response.Content.ReadAsStringAsync();
+        }
+    }
+
+}

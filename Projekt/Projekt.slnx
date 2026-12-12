@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Api/Api.csproj" />
+  <Project Path="Common/Common.csproj" Id="e3d1f8d6-450f-4df8-9271-2bd6c64958bf" />
+  <Project Path="Frontend/Frontend.csproj" Id="f956f206-71d5-4328-9ad3-f2dafe392670" />
 </Solution>

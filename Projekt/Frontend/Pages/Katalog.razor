@@ -1,0 +1,58 @@
+﻿@page "/katalog"
+@using Common.Models
+@inject HttpClient Pobieracz
+
+<h2>Katalog książek</h2>
+<br/>
+
+@if(books is not null && books.Length > 0 && !isLoading)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tytuł</th>
+                <th>Autor</th>
+                <th>Rok wydania</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in books)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.ReleaaseYear</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (isLoading)
+{
+    <p>Trwa pobieranie książek...</p>
+}
+
+
+
+
+@code {
+
+    Book[]? books;
+    bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadBooks();
+    }
+
+
+    private async Task LoadBooks()
+    {
+        isLoading = true;
+        books = await Pobieracz.GetFromJsonAsync<Book[]>("/api/books");
+        isLoading = false;
+    }
+
+
+}

@@ -1,10 +1,11 @@
-using Api.Models;
+
+using Common.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
     [ApiController]
-    [Route("books")]
+    [Route("api/books")]
     public class BookController : ControllerBase
     {
         private BookService _bookService;
@@ -29,10 +30,9 @@ namespace Api.Controllers
         {
             var result = _bookService.AddNewBook(command);
             if (result.Success)
-                return Created();
+                return Ok(result.Data);
             else
                 return BadRequest(result.Error);
         }
-
     }
 }

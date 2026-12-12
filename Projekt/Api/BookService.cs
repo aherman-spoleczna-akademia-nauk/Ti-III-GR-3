@@ -1,4 +1,6 @@
-﻿using Api.Models;
+﻿
+
+using Common.Models;
 
 namespace Api;
 
@@ -57,6 +59,6 @@ public class BookService
         };
 
         _books.Add(book);
-        return new ApiResult { Success = true };
+        return new ApiResult { Success = true, Data = $"Książka została dodana pomyślnie. Id: {book.BookId}" };
     }
 }
